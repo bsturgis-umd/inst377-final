@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StockPlanner | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <strong>StockPlanner</strong>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <main>
+
+        <h1>Sale dashboard</h1>
+
+        <p>Use sample data only. All prices are in USD.</p>
+
+        <form id="sale">
+
+            <label>
+                Ticker
+                <input name="ticker" placeholder="AMZN"
+                    maxlength="10" required>
+            </label>
+
+            <button type="button" id="quote">
+                Use latest quote
+            </button>
+
+            <label>
+                Sale type
+                <select name="kind">
+                    <option>Planned</option>
+                    <option>Completed</option>
+                </select>
+            </label>
+
+            <label>
+                Shares to sell
+                <input name="shares" type="number"
+                    min="1" max="1000000" required>
+            </label>
+
+            <label>
+                Purchase price per share
+                <input name="buy" type="number"
+                    min="0.01" step="0.01" required>
+            </label>
+
+            <label>
+                Sale price per share
+                <input name="sell" type="number"
+                    min="0.01" step="0.01" required>
+            </label>
+
+            <label>
+                Estimated tax rate (%)
+                <input name="rate" type="number"
+                    min="0" max="100" step="0.01" required>
+            </label>
+
+            <label>
+                Sale date
+                <input name="day" type="date" required>
+            </label>
+
+            <button>Calculate</button>
+
+            <label>
+            <input type="checkbox" name="save" style="width:auto">
+                Save this sale
+            </label>
+
+        </form>
+
+
+        <section id="results" hidden>
+
+            <h2>Sale estimate</h2>
+
+            <p id="numbers"></p>
+
+            <canvas id="chart"></canvas>
+
+        </section>
+
+        <section>
+
+            <h2>Saved sales</h2>
+
+            <div id="history"></div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
